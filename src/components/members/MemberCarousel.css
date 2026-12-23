@@ -1,0 +1,22 @@
+/* The carousel sits inside the page container and is clipped at its edges */
+.carousel {
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+  padding-bottom: 0.9rem;
+  contain: paint;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+.carousel__track { display: flex; gap: clamp(0.8rem, 0.5rem + 1vw, 1.2rem); width: max-content; margin: 0; padding: 0.5rem 0 0.4rem; list-style: none; }
+.carousel__item { width: clamp(140px, 36vw, 210px); flex: none; }
+.carousel__link {
+  display: grid; gap: 0.3rem; padding: 0.55rem 0.55rem 0.95rem;
+  background: var(--ink-1); border: 1px solid var(--line); border-radius: var(--radius-card);
+  transition: transform 0.45s var(--ease-out), border-color 0.3s var(--ease), box-shadow 0.45s var(--ease-out);
+}
+.carousel__link:hover, .carousel__link:focus-visible { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: var(--shadow-lift); }
+.carousel__link .portrait { margin-bottom: 0.55rem; }
+.carousel__name, .carousel__role { padding-inline: 0.35rem; }
+.carousel__name { font-weight: 700; font-size: 0.95rem; transition: color 0.25s; }
+.carousel__role { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
+.carousel__link:hover .carousel__name, .carousel__link:focus-visible .carousel__name { color: var(--accent); }

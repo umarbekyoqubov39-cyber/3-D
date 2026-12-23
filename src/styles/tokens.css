@@ -1,0 +1,99 @@
+/* ==========================================================
+   Design tokens — built from the brand logo palette
+   (see src/theme/palette.js for the extracted values).
+
+   ink     #0A0E1A   copper  #D87830 / #BD6320 / #EB9442 / #5C3A21
+
+   Dark is the default theme. "Paper" sections are the inverse
+   band in each theme. Light mode uses soft stone tones (no pure
+   white) for comfortable long reading.
+   ========================================================== */
+:root,
+:root[data-theme='dark'] {
+  --ink-0: #0a0e1a;          /* logo background */
+  --ink-0-rgb: 10 14 26;
+  --ink-1: #0f1422;
+  --ink-2: #151b2a;
+  --ink-3: #1e2535;
+  --text: #e9e5de;
+  --text-rgb: 233 229 222;
+  --text-muted: #a0a4ae;
+  --text-faint: #7b8191;
+  --line: rgba(233, 229, 222, 0.11);
+  --line-strong: rgba(233, 229, 222, 0.22);
+  --accent: #d87830;         /* logo copper */
+  --accent-hover: #eb9442;   /* logo copper highlight */
+  --on-accent: #0a0e1a;
+  --button-hover: #eb9442;
+  --accent-line: rgba(216, 120, 48, 0.45);
+
+  --paper: #e4e0d8;
+  --on-paper: #0a0e1a;
+  --on-paper-muted: #4d5361;
+  --line-paper: rgba(10, 14, 26, 0.14);
+  --accent-paper: #96491a;   /* deep copper, AA on paper */
+
+  --shadow-lift: 0 24px 48px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ink-0: #e6e3dc;          /* soft stone, not white */
+  --ink-0-rgb: 230 227 220;
+  --ink-1: #dedad2;
+  --ink-2: #d4cfc6;
+  --ink-3: #c9c3b8;
+  --text: #121725;           /* ink-tinted text */
+  --text-rgb: 18 23 37;
+  --text-muted: #4a505d;
+  --text-faint: #5d6370;
+  --line: rgba(18, 23, 37, 0.13);
+  --line-strong: rgba(18, 23, 37, 0.26);
+  --accent: #96491a;         /* deep copper, AA on stone */
+  --accent-hover: #bd6320;
+  --on-accent: #f4f1ec;
+  --button-hover: #7d3d16;
+  --accent-line: rgba(150, 73, 26, 0.45);
+
+  --paper: #0f1422;
+  --on-paper: #e4e0d8;
+  --on-paper-muted: #a0a4ae;
+  --line-paper: rgba(228, 224, 216, 0.15);
+  --accent-paper: #e08a3e;
+
+  --shadow-lift: 0 20px 40px rgba(18, 23, 37, 0.16);
+  color-scheme: light;
+}
+
+:root {
+  /* Type */
+  --font-display: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5.4rem);
+  --step-5: clamp(3.2rem, 1.8rem + 7vw, 8.6rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+  --section: clamp(5rem, 3.5rem + 7vw, 10rem);
+  --max: 1440px;
+  --header-h: 76px;
+
+  /* Shape — soft, rounded surfaces: pills for controls, rounded cards for media */
+  --radius: 12px;
+  --radius-card: 22px;
+  --radius-media: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.12), 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.14), 0 22px 44px -16px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s;
+}

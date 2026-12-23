@@ -1,0 +1,67 @@
+.profile-section {
+  display: grid; gap: 1.6rem;
+  padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+@media (min-width: 1000px) { .profile-section { grid-template-columns: 15rem 1fr; gap: 3rem; } }
+.profile-section__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1rem; align-self: start; }
+@media (min-width: 1000px) { .profile-section__head { flex-direction: column; align-items: flex-start; position: sticky; top: calc(var(--header-h) + 2rem); } }
+.profile-section__index { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); }
+.profile-section__title { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.1; }
+.muted { color: var(--text-muted); }
+
+.biography { display: grid; gap: 1.3rem; max-width: 62ch; }
+.biography p:first-child { font-size: var(--step-1); line-height: 1.55; font-weight: 500; color: var(--text); }
+.biography p { color: var(--text-muted); }
+
+.experience { display: grid; }
+.experience__item {
+  display: grid; gap: 0.4rem 2rem; padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.experience__item:first-child { padding-top: 0; }
+@media (min-width: 700px) { .experience__item { grid-template-columns: 11rem 1fr; } }
+.experience__period { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--text-faint); padding-top: 0.35rem; }
+.experience__role { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
+.experience__org { font-size: 0.86rem; color: var(--accent); letter-spacing: 0.04em; }
+.experience__summary { margin-top: 0.5rem; color: var(--text-muted); max-width: 60ch; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); border-top: 1px solid var(--line); }
+.skills li {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: 1.05rem 0; border-bottom: 1px solid var(--line);
+  font-size: 1.02rem;
+}
+.skills__num { font-size: 0.66rem; letter-spacing: 0.15em; color: var(--text-faint); }
+
+.profile-projects { display: grid; border-top: 1px solid var(--line); }
+.profile-projects__item {
+  display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.3rem 1rem; align-items: baseline;
+  padding-block: 1.2rem; border-bottom: 1px solid var(--line);
+  transition: color 0.3s var(--ease), padding 0.4s var(--ease-out);
+}
+@media (min-width: 700px) { .profile-projects__item { grid-template-columns: 3rem 1fr auto; } }
+.profile-projects__item:hover { color: var(--accent); padding-left: 0.6rem; }
+.profile-projects__index { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-faint); }
+.profile-projects__title { font-family: var(--font-display); font-size: var(--step-1); }
+.profile-projects__meta { grid-column: 2; font-size: 0.8rem; color: var(--text-muted); }
+@media (min-width: 700px) { .profile-projects__meta { grid-column: auto; } }
+
+.achievements { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.achievements__item {
+  display: grid; gap: 1.4rem; align-content: space-between;
+  padding: 1.6rem; min-height: 11rem;
+  background: var(--ink-1); border: 1px solid var(--line);
+}
+.achievements__year { font-family: var(--font-display); font-size: var(--step-2); color: var(--accent); line-height: 1; }
+.achievements__title { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
+.achievements__detail { font-size: 0.88rem; color: var(--text-muted); }
+
+.internal { border: 1px solid var(--line); background: var(--ink-1); }
+.internal__lock { display: flex; gap: 1rem; align-items: flex-start; padding: 1.4rem 1.6rem; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: 0.88rem; }
+.internal__lock svg { flex: none; color: var(--accent); margin-top: 0.15rem; }
+.internal__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.internal__fields div { padding: 1.2rem 1.6rem; border-bottom: 1px solid var(--line); }
+.internal__fields dt { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.4rem; }
+.internal__fields dd { color: var(--text-muted); }

@@ -1,0 +1,39 @@
+/* ==========================================================
+   MEMBERS — 3D stage in the centre, profile around it,
+   then the carousel
+   ========================================================== */
+.member { padding-top: calc(var(--header-h) + 1rem); padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.member__layout {
+  display: grid; gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); align-items: start;
+  grid-template-areas: 'head' 'stage' 'bio';
+}
+.member__head { grid-area: head; display: grid; gap: 0.9rem; min-width: 0; }
+.member__stage { grid-area: stage; min-width: 0; margin-inline: calc(var(--gutter) * -0.6); --stage-h: 74svh; }
+.member__stage .stage__caption { padding-inline: calc(var(--gutter) * 0.6); }
+.member__sections { grid-area: bio; min-width: 0; }
+
+/* Tablet: stage across the top, profile and biography side by side below */
+@media (min-width: 760px) {
+  .member__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'stage stage' 'head bio'; }
+  .member__stage { margin-inline: 0; --stage-h: 80svh; }
+  .member__stage .stage__caption { padding-inline: 0; }
+}
+/* Desktop: name and role | large 3D stage | biography */
+@media (min-width: 1200px) {
+  .member__layout { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.44fr) minmax(0, 0.78fr); grid-template-areas: 'head stage bio'; }
+  .member__stage { position: sticky; top: calc(var(--header-h) + 0.5rem); --stage-h: max(560px, calc(100svh - var(--header-h) - 4.5rem)); }
+  .member__head, .member__sections { padding-top: clamp(1rem, 4vh, 3rem); }
+}
+
+.member__number { font-size: 0.85rem; font-weight: 600; color: var(--text-faint); }
+.member__name { font-size: clamp(2.2rem, 1.3rem + 2.4vw, 3.6rem); overflow-wrap: break-word; }
+@media (min-width: 1200px) { .member__name { font-size: clamp(2.2rem, 0.6rem + 2.2vw, 3.4rem); } }
+.member__position { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; font-size: var(--step-1); font-weight: 600; color: var(--accent); }
+.member__summary { color: var(--text-muted); max-width: 44ch; }
+
+.member__sections .profile-section { grid-template-columns: 1fr; gap: 1.1rem; padding-top: 0; border-top: 0; }
+.member__sections .profile-section__head { position: static; flex-direction: row; align-items: baseline; }
+.member__sections .biography p:first-child { font-size: var(--step-0); }
+
+.member-carousel { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(3rem, 2rem + 3vw, 5rem); border-top: 1px solid var(--line); }
+.member-carousel__title { font-size: var(--step-2); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.4rem; }

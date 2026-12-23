@@ -1,0 +1,44 @@
+.portrait {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-2);
+  border-radius: var(--radius-media);
+  isolation: isolate;
+}
+/* Photos are drawn at their own pixels: no scaling transforms, filters or
+   hover zoom, which would resample (soften) the image. */
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.portrait.is-loaded img { opacity: 1; }
+/* Only a photo with an edge strip in the original file is scaled, to hide it */
+.portrait--inset img { transform: scale(var(--inset)); }
+
+/* No photograph available */
+.portrait--empty {
+  display: grid;
+  place-items: center;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+}
+.portrait__monogram {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+.portrait__pending {
+  position: absolute;
+  bottom: 1rem;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}

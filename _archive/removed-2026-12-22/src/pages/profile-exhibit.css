@@ -1,0 +1,79 @@
+/* ==========================================================
+   PROFILE — digital exhibition layout
+   ========================================================== */
+.exhibit { padding-top: calc(var(--header-h) + 1rem); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+.exhibit__layout { display: grid; gap: clamp(2rem, 1.5rem + 2vw, 4rem); align-items: start; }
+
+/* Mobile first: full-bleed stage, information below */
+.exhibit__stage { margin-inline: calc(var(--gutter) * -1); --stage-h: 72svh; }
+.exhibit__stage .stage__caption { padding-inline: var(--gutter); }
+
+@media (min-width: 700px) {
+  .exhibit__stage { margin-inline: 0; --stage-h: 78svh; }
+  .exhibit__stage .stage__caption { padding-inline: 0; }
+}
+@media (min-width: 1040px) {
+  .exhibit__layout { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+  .exhibit__stage {
+    position: sticky; top: calc(var(--header-h) + 0.5rem);
+    --stage-h: calc(100svh - var(--header-h) - 4.5rem);
+  }
+}
+
+.exhibit__info { display: grid; gap: 1rem; min-width: 0; }
+.exhibit__head { display: grid; gap: 1.5rem; padding-top: 0.5rem; }
+@media (min-width: 1040px) { .exhibit__head { padding-top: clamp(1.5rem, 4vh, 3.5rem); } }
+
+.exhibit__topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 1.5rem; }
+.exhibit__step { display: flex; gap: 0.3rem; }
+.exhibit__step a {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+  transition: color 0.25s, border-color 0.25s;
+}
+.exhibit__step a:hover { color: var(--text); border-color: var(--text-faint); }
+.exhibit__step-back { display: inline-flex; transform: scaleX(-1); }
+.exhibit__crumbs { display: flex; gap: 0.8rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); }
+.exhibit__crumbs a { transition: color 0.3s; }
+.exhibit__crumbs a:hover { color: var(--accent); }
+.exhibit__name { font-size: clamp(3rem, 1.6rem + 4.4vw, 6.4rem); overflow-wrap: anywhere; }
+.exhibit__position { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; font-size: var(--step-1); }
+.exhibit__summary { color: var(--text-muted); max-width: 52ch; }
+.exhibit__note { font-size: 0.8rem; color: var(--accent); }
+
+.exhibit__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.exhibit__facts div { padding: 1.05rem 1rem 1.05rem 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.exhibit__facts div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--line); }
+.exhibit__facts dt { display: flex; align-items: center; gap: 0.2rem; font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.35rem; }
+.exhibit__facts dd { font-size: 0.94rem; overflow-wrap: anywhere; }
+
+.exhibit__toc { display: flex; flex-wrap: wrap; gap: 0.35rem 1.3rem; }
+.exhibit__toc a { display: inline-flex; gap: 0.45rem; font-size: 0.8rem; color: var(--text-muted); padding-block: 0.3rem; transition: color 0.3s; }
+.exhibit__toc a span { font-size: 0.62rem; color: var(--accent); }
+.exhibit__toc a:hover { color: var(--text); }
+
+/* Sections stack in the narrower information column */
+.exhibit__sections .profile-section { grid-template-columns: 1fr; gap: 1.4rem; }
+.exhibit__sections .profile-section__head { position: static; flex-direction: row; align-items: baseline; }
+.exhibit__sections .biography p:first-child { font-size: var(--step-1); }
+.exhibit__sections .experience__item { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .exhibit__sections .experience__item { grid-template-columns: 8.5rem 1fr; } }
+.exhibit__sections .skills { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+.exhibit__sections .achievements { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+
+/* Related head */
+.related-head__intro { margin-top: 0.8rem; color: var(--text-muted); font-size: 0.92rem; }
+
+/* Horizontal rail of all other members */
+.rail-section { overflow: hidden; }
+.rail-count { font-family: var(--font-display); font-size: var(--step-2); color: var(--text-faint); }
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 20vw, 260px);
+  gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  padding: 0.5rem max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) 1.5rem;
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.rail__item { scroll-snap-align: start; }

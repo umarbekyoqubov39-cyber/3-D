@@ -1,0 +1,17 @@
+/* ==========================================================
+   HOME — a single hero
+   ========================================================== */
+.hero { min-height: 100svh; display: grid; padding: calc(var(--header-h) + 2rem) 0 3rem; }
+.hero__inner { display: grid; justify-items: center; align-content: center; gap: clamp(1.8rem, 1rem + 2.5vw, 3rem); text-align: center; }
+
+/* Members visual: an arc of portraits, the featured member in the centre */
+.hero__faces { display: flex; align-items: flex-end; justify-content: center; gap: clamp(0.4rem, 0.2rem + 0.8vw, 1rem); width: 100%; }
+.hero__face { flex: 0 1 calc(15% - var(--d) * 1.6%); min-width: 0; transform: translateY(calc(var(--d) * -0.4rem)); }
+.hero__face .portrait { width: 100%; }
+@media (max-width: 700px) {
+  .hero__face { display: none; flex-basis: calc(38% - var(--d) * 6%); }
+  .hero__face:nth-child(3), .hero__face:nth-child(4), .hero__face:nth-child(5) { display: block; }
+}
+
+.hero__title { font-size: clamp(2.3rem, 1rem + 4.6vw, 5.2rem); max-width: 16ch; text-wrap: balance; }
+.hero__cta { font-size: 0.95rem; }
